@@ -2,19 +2,23 @@
 
 ## Project Overview
 
-This project is based on the official veRL v0.4.1 version with custom modifications to address several framework issues discovered during training. The following sections detail the specific modifications and their explanations.
+This project is based on the official [verl v0.4.1](https://github.com/volcengine/verl/tree/v0.4.1) version with custom modifications to address several framework issues discovered during training. The following sections detail the specific modifications and their explanations. 
+
+To use this package, you don't need to install other dependencies other than the official verl dependencies. You can install the dependencies by running:
+```bash
+pip install -e '.[sglang]'
+```
 
 ## Related Research
 
 This is the customized veRL version used in our paper:
 
-**"Don't Just Fine-tune the Agent, Tune the Environment"**  
-*Siyuan Lu, Zechuan Wang, Hongxuan Zhang, Qintong Wu, Leilei Gan, Chenyi Zhuang, Jinjie Gu, Tao Lin*  
-arXiv:2510.10197 [cs.AI], October 2025
+**Don't Just Fine-tune the Agent, Tune the Environment**
 
-📄 **Paper:** [https://arxiv.org/abs/2510.10197](https://arxiv.org/abs/2510.10197)
+*Siyuan Lu, Zechuan Wang, Hongxuan Zhang, Qintong Wu, Leilei Gan, Chenyi Zhuang, Jinjie Gu, Tao Lin*
 
-
+[![arXiv](https://img.shields.io/badge/arXiv-2510.10197-b31b1b?logo=arXiv)](https://arxiv.org/abs/2510.10197) 
+[![Paper](https://img.shields.io/badge/Hugging%20Face-Paper-yellow?logo=huggingface)](https://huggingface.co/papers/2510.10197)
 
 
 ### Citation
@@ -102,5 +106,9 @@ messages = [msg.model_dump() for msg in self.messages]
 messages = [msg.model_dump(exclude_none=True) for msg in self.messages]
 ```
 
+### 4. Add BFCL Reward Manager
+**Problem Description:**
 
+**Added File:** `verl/workers/reward_manager/bfcl_reward_manager.py`
 
+Used for our fine-grained reward computation.
